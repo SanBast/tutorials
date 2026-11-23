@@ -1,3 +1,7 @@
 data/
 weights/
-nqc_src/
+nnqc_src/
+tfevent/
+trained_weights/
+output/
+figures/
