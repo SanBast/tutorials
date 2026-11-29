@@ -22,17 +22,19 @@ For more advanced use, please refer to the [nnQC repository](https://github.com/
 
 - **One CUDA GPU with 8 GB of memory.** nnQC's code calls `.cuda()` directly, so it does not run on CPU.
 - **About 9 GB of disk space:** MSD Spleen (about 1.5 GB), the released spleen checkpoints (0.9 GB), the UniMedCLIP backbone (2.35 GB, re-saved as 0.78 GB of weights only) and the small model trained in the tutorial (1.9 GB).
-- **Python packages**, installed by the first cell if missing: MONAI, the UniMed-CLIP fork of `open_clip`, `opencv-python-headless`, `transformers`, `lpips`, `scipy`, `tensorboard` and `huggingface_hub`. nnQC itself is downloaded at commit `04fa2eb` and imported from source, because it cannot be installed with pip at that commit.
+- **Python packages**, installed by the first cell if missing: MONAI, the UniMed-CLIP fork of `open_clip`, `opencv-python-headless`, `transformers`, `lpips`, `scipy`, `tensorboard`, `huggingface_hub` and `ipywidgets`. nnQC itself is downloaded at commit `04fa2eb`, checked against its sha256 hash, and imported from source, because it cannot be installed with pip at that commit.
 
 ## Run time
 
-Measured on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB) under Windows:
+Measured on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB) under Windows, in two full runs of the notebook. The same laptop gave noticeably different times from one run to the next:
 
-| Step | Time |
-|---|---|
-| Stage 1, autoencoder (50 epochs) | 17 min |
-| Stage 2, diffusion UNet (150 epochs) | 1 h 40 min |
-| Calibration check (64 runs of `nnqc.check`) | 13 min |
+| Step | First run | Second run |
+|---|---|---|
+| Stage 1, autoencoder (50 epochs) | 17 min | 19 min |
+| Stage 2, diffusion UNet (150 epochs) | 1 h 40 min | 2 h 14 min |
+| Calibration check (64 runs of `nnqc.check`) | 13 min | 13 min |
+
+Both runs gave the same results.
 
 ## Expected results
 
