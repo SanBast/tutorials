@@ -108,6 +108,10 @@ This tutorial trains two models on complete 3D MRI volumes from the Medical Segm
 handler, and L1-ACE auxiliary training. It compares a validation-selected hard L1-ACE configuration with a controlled
 segmentation baseline on separate held-out test volumes.
 
+#### <ins>**Quality Control**</ins>
+##### [nnQC: segmentation quality control without ground truth](./quality_control/nnqc)
+This tutorial uses [nnQC](https://github.com/robustml-eurecom/nnQC), a latent diffusion model built from MONAI's generative networks, to score segmentation masks without ground truth on the MSD Spleen dataset. It runs the released model, trains a small model with nnQC's own training functions, and checks whether the quality score follows the true Dice.
+
 #### <ins>**2D classification**</ins>
 ##### [mednist_tutorial](./2d_classification/mednist_tutorial.ipynb)
 This notebook shows how to easily integrate MONAI features into existing PyTorch programs.
